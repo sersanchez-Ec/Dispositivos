@@ -1,68 +1,115 @@
 package com.istg.edu.ec.dispositivos
 
-import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
-import android.util.Log
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.card.MaterialCardView
 
 class DispositivoAdapter(
-    private val context: Context,
-    private val datos: List<Dispositivo>
-) : BaseAdapter() {
+    private val datos: MutableList<Dispositivo>,
+    private val alTocar: (Dispositivo) -> Unit,
+    private val alEliminar: (Dispositivo) -> Unit
+) : RecyclerView.Adapter<DispositivoAdapter.DispositivoViewHolder>() {
 
-    private class ViewHolder(v: View) {
-        val ivIcono: ImageView = v.findViewById(R.id.ivIcono)
-        val tvNombre: TextView = v.findViewById(R.id.tvNombre)
-        val tvDescripcion: TextView = v.findViewById(R.id.tvDescripcion)
+    class DispositivoViewHolder(itemView: View) :
+        RecyclerView.ViewHolder(itemView) {
+
+        val ivIcono: ImageView =
+            itemView.findViewById(R.id.ivDispositivo)
+
+        val tvNombre: TextView =
+            itemView.findViewById(R.id.tvNombreDispositivo)
+
+        val tvDescripcion: TextView =
+            itemView.findViewById(R.id.tvDescripcionDispositivo)
+
+        val tarjeta: MaterialCardView =
+            itemView as MaterialCardView
     }
 
-    override fun getCount(): Int {
-        return datos.size
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): DispositivoViewHolder {
+
+        val vista = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_dispositivo_card, parent, false)
+
+        return DispositivoViewHolder(vista)
     }
 
-    override fun getItem(position: Int): Dispositivo {
-        return datos[position]
-    }
-
-    override fun getItemId(position: Int): Long {
-        return position.toLong()
-    }
-
-    override fun getView(
-        position: Int,
-        convertView: View?,
-        parent: ViewGroup?
-    ): View {
-
-        val fila: View
-        val holder: ViewHolder
-
-        if (convertView == null) {
-
-            Log.d("DispositivoAdapter", "Inflando fila: $position")
-
-            fila = LayoutInflater.from(context)
-                .inflate(R.layout.item_dispositivo, parent, false)
-
-            holder = ViewHolder(fila)
-            fila.tag = holder
-
-        } else {
-
-            fila = convertView
-            holder = convertView.tag as ViewHolder
-        }
-
+    override fun onBindViewHolder(
+        holder: DispositivoViewHolder,
+        position: Int
+    ) {
         val dispositivo = datos[position]
 
         holder.ivIcono.setImageResource(dispositivo.icono)
         holder.tvNombre.text = dispositivo.nombre
         holder.tvDescripcion.text = dispositivo.descripcion
 
-        return fila
+        // EJERCICIO 2: Tarjetas destacadas
+
+        val nombre = dispositivo.nombre.lowercase()
+
+        val esDestacado =
+            nombre.contains("tablet") ||
+                    nombre.contains("plegable") ||
+                    nombre.contains("televisor") ||
+                    nombre.contains("chromebook")
+
+        if (esDestacado) {
+
+            holder.tarjeta.strokeColor =
+                Color.parseColor("#2196F3")
+
+            holder.tarjeta.strokeWidth = 5
+
+        } else {
+
+            holder.tarjeta.strokeColor =
+                Color.TRANSPARENT
+
+            holder.tarjeta.strokeWidth = 0
+        }
+
+        // Clic normal: abrir detalle
+        holder.itemView.setOnClickListener {
+            alTocar(dispositivo)
+        }
+
+        // Pulsación larga: eliminar dispositivo
+        holder.itemView.setOnLongClickListener {
+
+            val posicion = holder.bindingAdapterPosition
+
+            if (posicion != RecyclerView.NO_POSITION) {
+
+                val eliminado = datos[posicion]
+
+                datos.removeAt(posicion)
+                notifyItemRemoved(posicion)
+
+                alEliminar(eliminado)
+            }
+
+            true
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return datos.size
+    }
+
+    // Agregar dispositivo al inicio
+    fun agregarDispositivo(dispositivo: Dispositivo) {
+
+        datos.add(0, dispositivo)
+
+        notifyItemInserted(0)
     }
 }

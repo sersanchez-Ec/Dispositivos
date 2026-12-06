@@ -1,6 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:id="@+id/contenedorPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Título y contador -->
+        <TextView
+            android:id="@+id/tvTituloDispositivos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dispositivos (8)"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:gravity="center"/>
+
+        <!-- Botón cambiar vista -->
+        <Button
+            android:id="@+id/btnCambiarVista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cambiar a lista"
+            android:layout_margin="8dp"/>
+
+        <!-- Catálogo RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDispositivos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"/>
+
+        <!-- Biblioteca -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Biblioteca de libros"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Cuadrícula de libros -->
+        <GridView
+            android:id="@+id/gvLibros"
+            android:layout_width="match_parent"
+            android:layout_height="520dp"
+            android:numColumns="auto_fit"
+            android:columnWidth="140dp"
+            android:horizontalSpacing="10dp"
+            android:verticalSpacing="10dp"
+            android:stretchMode="columnWidth"
+            android:nestedScrollingEnabled="false"/>
+
+    </LinearLayout>
+
+</ScrollView>

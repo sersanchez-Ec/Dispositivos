@@ -34,17 +34,24 @@ class DetalleActivity : AppCompatActivity() {
             R.id.btnVolver
         )
 
+        // Recibir información del dispositivo
         val nombre = intent.getStringExtra(EXTRA_NOMBRE)
         val descripcion = intent.getStringExtra(EXTRA_DESCRIPCION)
         val icono = intent.getIntExtra(EXTRA_ICONO, 0)
 
-        tvNombre.text = nombre
-        tvDescripcion.text = descripcion
+        // Mostrar información
+        tvNombre.text = nombre ?: "Dispositivo"
+        tvDescripcion.text =
+            descripcion ?: "Sin descripción disponible"
 
         if (icono != 0) {
             ivIcono.setImageResource(icono)
         }
 
+        // Título de la pantalla
+        supportActionBar?.title = "Detalle del dispositivo"
+
+        // Botón para regresar
         btnVolver.setOnClickListener {
             finish()
         }

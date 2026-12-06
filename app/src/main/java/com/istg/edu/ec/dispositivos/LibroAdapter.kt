@@ -1,3 +1,4 @@
+
 package com.istg.edu.ec.dispositivos
 
 import android.content.Context
@@ -13,15 +14,17 @@ class LibroAdapter(
     private val libros: List<Libro>
 ) : BaseAdapter() {
 
-    private class ViewHolder(v: View) {
+    // ViewHolder: conserva las referencias de cada celda
+    private class ViewHolder(view: View) {
+
         val ivPortada: ImageView =
-            v.findViewById(R.id.ivPortada)
+            view.findViewById(R.id.ivPortada)
 
         val tvTitulo: TextView =
-            v.findViewById(R.id.tvTitulo)
+            view.findViewById(R.id.tvTitulo)
 
         val tvAutor: TextView =
-            v.findViewById(R.id.tvAutor)
+            view.findViewById(R.id.tvAutor)
     }
 
     override fun getCount(): Int {
@@ -39,7 +42,7 @@ class LibroAdapter(
     override fun getView(
         position: Int,
         convertView: View?,
-        parent: ViewGroup?
+        parent: ViewGroup
     ): View {
 
         val celda: View
@@ -47,20 +50,26 @@ class LibroAdapter(
 
         if (convertView == null) {
 
+            // Crear una nueva celda solamente cuando sea necesario
             celda = LayoutInflater.from(context)
                 .inflate(R.layout.item_libro, parent, false)
 
             holder = ViewHolder(celda)
+
+            // Guardar ViewHolder en el tag
             celda.tag = holder
 
         } else {
 
+            // Reutilizar la celda existente
             celda = convertView
             holder = convertView.tag as ViewHolder
         }
 
-        val libro = libros[position]
+        // Obtener información del libro
+        val libro = getItem(position)
 
+        // Actualizar todos los componentes
         holder.ivPortada.setImageResource(libro.portada)
         holder.tvTitulo.text = libro.titulo
         holder.tvAutor.text = libro.autor

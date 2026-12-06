@@ -6,16 +6,18 @@
     android:layout_height="240dp"
     android:padding="6dp">
 
+    <!-- Portada del libro -->
     <ImageView
         android:id="@+id/ivPortada"
         android:layout_width="0dp"
         android:layout_height="160dp"
         android:scaleType="centerCrop"
-        android:importantForAccessibility="no"
+        android:contentDescription="Portada del libro"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Título del libro -->
     <TextView
         android:id="@+id/tvTitulo"
         android:layout_width="0dp"
@@ -30,12 +32,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Autor del libro -->
     <TextView
         android:id="@+id/tvAutor"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
+        android:layout_marginTop="3dp"
         android:gravity="center"
+        android:textSize="12sp"
         android:maxLines="1"
         android:ellipsize="end"
         app:layout_constraintTop_toBottomOf="@id/tvTitulo"
